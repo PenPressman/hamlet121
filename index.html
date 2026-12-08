@@ -137,8 +137,6 @@
   .cw em { font-style: normal; font-size: 11px; color: #b3b3b3; padding-top: 5px; }
   .poster { width: 104px; height: 150px; flex-shrink: 0; border-radius: 4px; padding: 10px; display: flex; align-items: flex-end; font-size: 14px; font-weight: 800; line-height: 1.15; border: 0; color: #fff; text-align: left; }
   .stream .tabnav { border-top: 1px solid #1f1f1f; }
-  .toast { position: absolute; left: 16px; right: 16px; bottom: 100px; background: #f5f5f5; color: #111; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; z-index: 40; }
-  .toast.show { opacity: 1; transform: none; }
 
   /* ---------- search history ---------- */
   .search { background: #fff; color: #1f1f1f; }
@@ -218,7 +216,7 @@
     <div class="progress"><div id="prog"></div></div>
     <div class="now">
       <i></i>
-      <div><span id="nowTitle">Should I Stay or Should I Go</span><em id="nowSub">The Clash</em></div>
+      <div><span id="nowTitle">Should I Stay or Should I Go</span><em id="nowSub">The Clash · on repeat since Act I</em></div>
       <button id="playBtn" aria-label="Pause"></button>
     </div>
     <nav class="tabnav" style="background:#0a0a0a;margin-top:8px">
@@ -239,34 +237,34 @@
         <small>Because you searched “poison ear symptoms”</small>
         <h2>How to Get Away with Murder</h2>
         <div class="hero-btns">
-          <button class="btn-white" data-toast="Resuming S1:E4… Claudius is also watching on another device."><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Resume S1:E4</button>
+          <button class="btn-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Resume S1:E4</button>
           <button class="btn-gray" id="myList">+ My List</button>
         </div>
       </div>
       <div>
         <h3>Continue Watching for Hamlet</h3>
         <div class="hscroll">
-          <button class="cw" data-toast="S1:E4 “Let’s Get to Scooping.” Taking notes."><div class="art" style="background:#4b1d1f">How to Get Away with Murder</div><div class="bar"><div style="width:78%"></div></div></button>
-          <button class="cw" data-toast="Rewatch #10. Ophelia has not seen it once."><div class="art" style="background:#c2456f">10 Things I Hate About You</div><div class="bar"><div style="width:96%"></div></div></button>
-          <button class="cw" data-toast="Dead to Me. Too soon? Too soon."><div class="art" style="background:#2d2d4a">Dead to Me</div><div class="bar"><div style="width:30%"></div></div></button>
+          <button class="cw"><div class="art" style="background:#4b1d1f">How to Get Away with Murder</div><div class="bar"><div style="width:78%"></div></div></button>
+          <button class="cw"><div class="art" style="background:#c2456f">10 Things I Hate About You</div><div class="bar"><div style="width:96%"></div></div></button>
+          <button class="cw"><div class="art" style="background:#2d2d4a">Dead to Me</div><div class="bar"><div style="width:30%"></div></div></button>
         </div>
       </div>
       <div>
         <h3>Because you staged a play to catch a killer</h3>
         <div class="hscroll">
-          <button class="poster" style="background:#7a4a1f" data-toast="Knives Out: a family fighting over an inheritance. Relatable.">Knives Out</button>
-          <button class="poster" style="background:#1f4f6f" data-toast="Amateur sleuths. Hamlet has notes.">Only Murders in the Building</button>
-          <button class="poster" style="background:#3b3b3b" data-toast="Who gets the crown? Watched with the lights off.">Succession</button>
-          <button class="poster" style="background:#2f3d2a" data-toast="A ghost story. Hamlet says it's 'a documentary.'">The Haunting of Hill House</button>
+          <button class="poster" style="background:#7a4a1f">Knives Out</button>
+          <button class="poster" style="background:#1f4f6f">Only Murders in the Building</button>
+          <button class="poster" style="background:#3b3b3b">Succession</button>
+          <button class="poster" style="background:#2f3d2a">The Haunting of Hill House</button>
         </div>
       </div>
       <div>
         <h3>Top picks for Hamlet</h3>
         <div class="hscroll">
-          <button class="poster" style="background:#4a2a4a" data-toast="Recommended because: mom.">The Crown</button>
-          <button class="poster" style="background:#1f3b3b" data-toast="Hamlet keeps pausing to journal.">Mindhunter</button>
-          <button class="poster" style="background:#5a1f1f" data-toast="Hamlet: 'Laertes would love this.'">Gladiator</button>
-          <button class="poster" style="background:#2a2a40" data-toast="Watched with Horatio. Horatio fell asleep.">Dark</button>
+          <button class="poster" style="background:#4a2a4a">The Crown</button>
+          <button class="poster" style="background:#1f3b3b">Mindhunter</button>
+          <button class="poster" style="background:#5a1f1f">Gladiator</button>
+          <button class="poster" style="background:#2a2a40">Dark</button>
         </div>
       </div>
     </div>
@@ -297,7 +295,6 @@
   </section>
 
 
-  <div class="toast" id="toast"></div>
   <button class="home-bar" id="homeBar" aria-label="Go to home screen"><span></span></button>
 </div>
 
@@ -334,16 +331,6 @@
   }
   tick(); setInterval(tick, 10000);
 
-  // ----- toast -----
-  var toast = document.getElementById('toast'), tt;
-  function say(msg) {
-    toast.textContent = msg; toast.classList.add('show');
-    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2600);
-  }
-  document.querySelectorAll('[data-toast]').forEach(function (b) {
-    b.addEventListener('click', function () { say(b.dataset.toast); });
-  });
-
   // ----- music player -----
   var playing = true, pct = 35;
   var playBtn = document.getElementById('playBtn'), prog = document.getElementById('prog');
@@ -352,7 +339,6 @@
   function paintBtn() { playBtn.innerHTML = playing ? PAUSE : PLAY; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
   playBtn.addEventListener('click', function () {
     playing = !playing; paintBtn();
-    if (!playing) say('Paused. Hamlet is now thinking about it for 3 more acts.');
   });
   setInterval(function () { if (playing) { pct = (pct + 1) % 101; prog.style.width = pct + '%'; } }, 1000);
   paintBtn();
@@ -368,8 +354,6 @@
     c.addEventListener('click', function () {
       document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
       c.classList.add('on');
-      if (c.textContent === 'Podcasts') say('Top podcast: "Is It Murder If…" with Polonius (217 episodes, all too long).');
-      if (c.textContent === 'Brooding') say('Brooding mode on. Shuffle disabled. Everything is "Hurt".');
     });
   });
 
@@ -378,7 +362,6 @@
   myList.addEventListener('click', function () {
     inList = !inList;
     myList.textContent = inList ? '✓ My List' : '+ My List';
-    say(inList ? 'Added. "Research," as Hamlet calls it.' : 'Removed from My List.');
   });
 
   // ----- search history -----
@@ -422,7 +405,6 @@
     var a = e.target.closest('a[data-q]');
     if (!a) return;
     e.preventDefault();
-    say('Results for “' + a.dataset.q + '”: 0. Even the internet won’t touch this one.');
   });
   document.getElementById('clearBtn').addEventListener('click', function () { cleared = true; renderHist(); });
   renderHist();
